@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+    <link rel="stylesheet" href="css/register.css" />
+</head>
+<body>
+<div class="container">
+    <h2>Register</h2>
+    <input type="text" id="name" placeholder="Full Name" />
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <select id="role">
+        <option value="USER" selected>User</option>
+        <option value="LIBRARIAN">Librarian</option>
+        <option value="ADMIN">Admin</option>
+    </select>
+    <button id="registerBtn">Register & Send OTP</button>
+
+    <div id="otp-section" style="display:none; margin-top: 20px;">
+        <input type="text" id="otp" placeholder="Enter OTP" />
+        <button id="verifyOtpBtn">Verify OTP</button>
+    </div>
+
+    <div class="link">
+        Already have an account? <a href="login.html">Login</a>
+    </div>
+</div>
+
+<script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Book</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif; background: #f9f9f9; display: flex; justify-content: center; align-items: center; height: 100vh;
+        }
+        .container {
+          background: white; padding: 30px 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 350px;
+        }
+        input, button {
+          width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #ddd; box-sizing: border-box;
+        }
+        button {
+          background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+        .hidden { display: none; }
+        .message { text-align: center; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Add New Book</h2>
+
+    <div id="accessDenied" class="message hidden">
+        Access denied. Only admins and librarians can add books.
+    </div>
+
+    <div id="bookForm" class="hidden">
+        <input type="text" id="title" placeholder="Book Title" />
+        <input type="text" id="author" placeholder="Author Name" />
+        <input type="text" id="imageUrl" placeholder="Image URL" />
+        <label><input type="checkbox" id="available" checked /> Available</label>
+        <button onclick="addBook()">Add Book</button>
+        <div id="message"></div>
+    </div>
+</div>
+
+<script>
+    // Basic JWT decode function (payload part only)
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function checkRole() {
+      const token = localStorage.getItem('jwtToken');
+      if (!token) return null;
+      const payload = parseJwt(token);
+      return payload && payload.role ? payload.role : null;
+    }
+
+    window.onload = function() {
+      const role = checkRole();
+      if (role === 'ADMIN' || role === 'LIBRARIAN') {
+        document.getElementById('bookForm').classList.remove('hidden');
+      } else {
+        document.getElementById('accessDenied').classList.remove('hidden');
+      }
+    }
+
+    async function addBook() {
+      const title = document.getElementById('title').value.trim();
+      const author = document.getElementById('author').value.trim();
+      const imagePath = document.getElementById('imageUrl').value.trim();
+      const available = document.getElementById('available').checked;
+
+      if (!title || !author || !imagePath) {
+        alert('Please fill all fields.');
+        return;
+      }
+
+      const bookData = { title, author, imagePath, available };
+      const token = localStorage.getItem('jwtToken');
+      if (!token) {
+        alert('You must login first.');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:8080/api/books', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify(bookData)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          document.getElementById('message').style.color = 'red';
+          document.getElementById('message').textContent = data.message || 'Failed to add book';
+          return;
+        }
+
+        document.getElementById('message').style.color = 'green';
+        document.getElementById('message').textContent = `Book "${data.title}" added!`;
+
+        // Clear inputs
+        document.getElementById('title').value = '';
+        document.getElementById('author').value = '';
+        document.getElementById('imageUrl').value = '';
+        document.getElementById('available').checked = true;
+
+      } catch (error) {
+        document.getElementById('message').style.color = 'red';
+        document.getElementById('message').textContent = 'Network error: ' + error.message;
+      }
+    }
+</script>
+</body>
+</html>

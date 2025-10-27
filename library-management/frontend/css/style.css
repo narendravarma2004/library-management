@@ -1,0 +1,124 @@
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f5f6fa;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 350px;
+  margin: 50px auto;
+}
+
+h2, h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  width: 100%;
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.link {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.link a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.link a:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard layout */
+header {
+  background: #007bff;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+
+header button {
+  background: white;
+  color: #007bff;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+
+nav {
+  background: #f0f2f5;
+  width: 200px;
+  min-height: calc(100vh - 60px);
+  float: left;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav ul li {
+  border-bottom: 1px solid #ddd;
+}
+
+nav ul li a {
+  display: block;
+  padding: 12px 15px;
+  text-decoration: none;
+  color: #333;
+}
+
+nav ul li a.active, nav ul li a:hover {
+  background: #007bff;
+  color: white;
+}
+
+main {
+  margin-left: 210px;
+  padding: 25px;
+}
+
+.dashboard-section {
+  display: none;
+}
+
+.dashboard-section.active {
+  display: block;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
